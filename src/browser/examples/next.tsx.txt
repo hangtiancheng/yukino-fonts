@@ -1,0 +1,11 @@
+import { Rico1 } from "@yukino.js/fonts/rico";
+
+export default function Page() {
+  return (
+    <main className={Rico1.variable}>
+      <p style={{ fontFamily: "var(--font-rico1)" }}>
+        Hello from Rico 1.
+      </p>
+    </main>
+  );
+}
