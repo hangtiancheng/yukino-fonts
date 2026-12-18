@@ -1,0 +1,9 @@
+@font-face {
+  font-family: "Rico 2";
+  src: url("@yukino.js/fonts/Rico/Rico_2-Regular.ttf")
+    format("truetype");
+}
+
+h1 {
+  font-family: "Rico 2", cursive;
+}
