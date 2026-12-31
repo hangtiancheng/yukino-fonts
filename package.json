@@ -1,0 +1,109 @@
+{
+  "name": "@yukino.js/fonts",
+  "version": "0.0.1",
+  "description": "Yukino monospace and Rico handwritten fonts with Next.js loaders and self-hosted assets",
+  "type": "module",
+  "main": "./build/index.js",
+  "module": "./build/index.js",
+  "exports": {
+    ".": {
+      "types": "./build/index.d.ts",
+      "default": "./build/index.js"
+    },
+    "./extended": {
+      "types": "./build/extended.d.ts",
+      "default": "./build/extended.js"
+    },
+    "./rico": {
+      "types": "./build/rico.d.ts",
+      "default": "./build/rico.js"
+    },
+    "./Yukino/*": "./build/yukino/*",
+    "./Rico/*": "./build/rico/*"
+  },
+  "files": [
+    "build",
+    "LICENSE",
+    "README.md",
+    "OFL.md"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "start": "pnpm dev",
+    "preview": "vite preview",
+    "clean": "node -e \"for(const dir of ['build','dist'])require('node:fs').rmSync(dir,{recursive:true,force:true})\"",
+    "fonts": "node build.ts",
+    "build:lib": "tsc -p tsconfig.build.json && node scripts/package.ts",
+    "build:browser": "vite build",
+    "build": "pnpm clean && pnpm typecheck && pnpm build:lib && pnpm build:browser",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "fmt": "pnpm format",
+    "format:check": "prettier --check .",
+    "test": "pnpm build && node --test tests/*.test.ts",
+    "check": "pnpm lint && pnpm format:check && pnpm test",
+    "ci": "pnpm lint && pnpm format:check && pnpm pack --dry-run",
+    "prepack": "pnpm test"
+  },
+  "bugs": {
+    "url": "https://github.com/hangtiancheng/yukino-fonts/issues"
+  },
+  "homepage": "https://github.com/hangtiancheng/yukino-fonts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hangtiancheng/yukino-fonts.git"
+  },
+  "keywords": [
+    "fonts",
+    "yukino",
+    "monospace",
+    "next-font",
+    "rico",
+    "iosevka",
+    "nextjs",
+    "woff2",
+    "typography",
+    "handwriting"
+  ],
+  "author": {
+    "name": "hangtiancheng",
+    "url": "https://github.com/hangtiancheng"
+  },
+  "license": "(MIT AND OFL-1.1)",
+  "packageManager": "pnpm@12.31.0",
+  "peerDependencies": {
+    "next": ">=13"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^24.19.2",
+    "@yukino.js/lit-jsx": "0.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.13.0",
+    "jotai": "^2.20.3",
+    "next": "^16.5.3",
+    "prettier": "^3.9.9",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "shiki": "^4.6.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6"
+  },
+  "types": "./build/index.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=24",
+    "pnpm": ">=12"
+  }
+}
